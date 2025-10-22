@@ -1,7 +1,10 @@
 Rails.application.routes.draw do
+  resources :messages
   namespace :api do
     namespace :v1 do
       resources :users
+      resources :rooms
+      resources :messages
       post "/join", to: "users#join"
     end
   end
