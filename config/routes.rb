@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   get "home/index"
+  get "/test", to: "home#index"
   resources :messages
   namespace :api do
     namespace :v1 do
