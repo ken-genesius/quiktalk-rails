@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "home/index"
   resources :messages
   namespace :api do
     namespace :v1 do
@@ -19,5 +20,5 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
 end
