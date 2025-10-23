@@ -19,7 +19,6 @@ default: &default
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
-
 development:
   <<: *default
   database: quiktalk_development
@@ -80,6 +79,6 @@ test:
 #
 production:
   <<: *default
-  database: quiktalk_production
-  username: quiktalk
-  password: <%= ENV["QUIKTALK_DATABASE_PASSWORD"] %>
+  database: quiktalk
+#  username: quiktalk
+#  password: <%= ENV["QUIKTALK_DATABASE_PASSWORD"] %>
