@@ -1,0 +1,12 @@
+<% content_for :title, "Editing roommember" %>
+
+<h1>Editing roommember</h1>
+
+<%= render "form", roommember: @roommember %>
+
+<br>
+
+<div>
+  <%= link_to "Show this roommember", @roommember %> |
+  <%= link_to "Back to roommembers", roommembers_path %>
+</div>
