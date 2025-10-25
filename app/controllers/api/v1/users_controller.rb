@@ -9,6 +9,16 @@ class Api::V1::UsersController < ApplicationController
     render json: @users
   end
 
+  # GET /users/except/1
+  def except
+    @users = User.all_except(params[:id])
+
+    render json: {
+      message: "Users fetched successfully",
+      data: @users
+    }, status: :ok
+  end
+
   # GET /users/1 or /users/1.json
   def show
     @user = User.find(params[:id])
@@ -22,8 +32,18 @@ class Api::V1::UsersController < ApplicationController
 
   # POST /users/join
   def join
-    user = register(params[:username])
-    render json: user
+    user = User.find_by_username(params[:username])
+    status_code = :ok
+
+    if !user
+      user = register(params[:username])
+      status_code = :created
+    end
+
+    render json: {
+      user: user,
+      message: "User joined successfully"
+    }, status: status_code
   end
 
   # GET /users/1/edit
