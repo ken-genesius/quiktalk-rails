@@ -38,6 +38,11 @@ class Api::V1::UsersController < ApplicationController
     if !user
       user = register(params[:username])
       status_code = :created
+      ActionCable.server.broadcast "RoomsChannel",
+      {
+        type: "newUser",
+        user: user
+      }
     end
 
     render json: {

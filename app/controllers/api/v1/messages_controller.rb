@@ -31,6 +31,13 @@ class Api::V1::MessagesController < ApplicationController
 
     message_with_user = message.attributes.merge(user: user)
 
+    ActionCable.server.broadcast "MessagesChannel_#{room_id}",
+    {
+      type: "newMessages",
+      message: message_with_user,
+      room: room
+    }
+
     render json: {
       message: "Message send successfully",
       data: {
