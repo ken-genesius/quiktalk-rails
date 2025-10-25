@@ -26,15 +26,25 @@ class Api::V1::MessagesController < ApplicationController
     room_id = params[:room_id]
     user_id = params[:user_id]
     user = User.find(user_id)
-    room = Room.find(room_id);
+    room = Room.find(room_id)
     message = user.messages.create(body: params[:body], room_id: room_id)
 
-    message_with_username = message.attributes.merge(username: user.username)
+    message_with_user = message.attributes.merge(user: user)
 
-    render json: {
-      message: message_with_username,
+    ActionCable.server.broadcast "MessagesChannel_#{room_id}",
+    {
+      type: "newMessages",
+      message: message_with_user,
       room: room
     }
+
+    render json: {
+      message: "Message send successfully",
+      data: {
+        message: message_with_user,
+        room: room
+      }
+    }, status: :created
   end
 
   # PATCH/PUT /messages/1 or /messages/1.json

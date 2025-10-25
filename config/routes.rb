@@ -1,13 +1,13 @@
 Rails.application.routes.draw do
-  get "home/index"
-  get "/test", to: "home#index"
-  resources :messages
   namespace :api do
     namespace :v1 do
       resources :users
       resources :rooms
+      resources :roommembers
       resources :messages
       post "/join", to: "users#join"
+      get "/users/except/:id", to: "users#except"
+      post "/initiate_room", to: "rooms#initiate_room"
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

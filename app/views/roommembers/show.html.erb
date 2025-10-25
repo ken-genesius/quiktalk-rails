@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @roommember %>
+
+<div>
+  <%= link_to "Edit this roommember", edit_roommember_path(@roommember) %> |
+  <%= link_to "Back to roommembers", roommembers_path %>
+
+  <%= button_to "Destroy this roommember", @roommember, method: :delete %>
+</div>
