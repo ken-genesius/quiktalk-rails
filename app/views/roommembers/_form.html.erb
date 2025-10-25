@@ -1,0 +1,27 @@
+<%= form_with(model: roommember) do |form| %>
+  <% if roommember.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(roommember.errors.count, "error") %> prohibited this roommember from being saved:</h2>
+
+      <ul>
+        <% roommember.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :user_id, style: "display: block" %>
+    <%= form.text_field :user_id %>
+  </div>
+
+  <div>
+    <%= form.label :room_id, style: "display: block" %>
+    <%= form.text_field :room_id %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

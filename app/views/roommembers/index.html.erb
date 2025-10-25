@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Roommembers" %>
+
+<h1>Roommembers</h1>
+
+<div id="roommembers">
+  <% @roommembers.each do |roommember| %>
+    <%= render roommember %>
+    <p>
+      <%= link_to "Show this roommember", roommember %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New roommember", new_roommember_path %>
