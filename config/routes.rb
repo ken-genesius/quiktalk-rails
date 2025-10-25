@@ -8,6 +8,7 @@ Rails.application.routes.draw do
       post "/join", to: "users#join"
       get "/users/except/:id", to: "users#except"
       post "/initiate_room", to: "rooms#initiate_room"
+      post "/users/upload_profile_pic", to: "users#upload_profile_pic"
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

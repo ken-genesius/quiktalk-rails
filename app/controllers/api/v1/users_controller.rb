@@ -1,3 +1,5 @@
+require "cloudinary"
+
 class Api::V1::UsersController < ApplicationController
   skip_before_action :verify_authenticity_token
   # before_action :set_user, only: %i[ show edit create update destroy ]
@@ -49,6 +51,48 @@ class Api::V1::UsersController < ApplicationController
       user: user,
       message: "User joined successfully"
     }, status: status_code
+  end
+
+  # POST /users/upload_profile_pic
+  def upload_profile_pic
+    @user = User.find(params[:user_id])
+
+    unless params[:file].present?
+      return render json: {
+        message: "No file provided"
+      }, status: :unprocessable_entity
+    end
+
+    begin
+      # Upload to Cloudinary
+      result = Cloudinary::Uploader.upload(params[:file])
+      cloudinary_url = result["secure_url"]
+
+      # Update user's profile picture
+      if @user.update(profile_pic: cloudinary_url)
+
+        ActionCable.server.broadcast "RoomsChannel",
+        {
+          type: "updateProfilePic",
+          user: @user
+        }
+
+        render json: {
+          message: "Profile picture uploaded successfully",
+          user: @user
+        }, status: :ok
+      else
+        render json: {
+          message: "Failed to update profile picture",
+          errors: @user.errors.full_messages
+        }, status: :unprocessable_entity
+      end
+    rescue => e
+      render json: {
+        message: "Failed to upload image to Cloudinary",
+        error: e.message
+      }, status: :internal_server_error
+    end
   end
 
   # GET /users/1/edit
@@ -106,7 +150,7 @@ class Api::V1::UsersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.require(:user).permit(:username)
+      params.require(:user).permit(:username, :profile_pic)
     end
 
     def register(username)
