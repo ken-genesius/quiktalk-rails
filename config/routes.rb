@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  mount Rswag::Ui::Engine => "/api-docs"
+  mount Rswag::Api::Engine => "/api-docs"
   namespace :api do
     namespace :v1 do
       resources :users
@@ -9,6 +11,7 @@ Rails.application.routes.draw do
       get "/users/except/:id", to: "users#except"
       post "/initiate_room", to: "rooms#initiate_room"
       post "/users/upload_profile_pic", to: "users#upload_profile_pic"
+      post "/users/update_username", to: "users#update_username"
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
