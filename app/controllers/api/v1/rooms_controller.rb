@@ -4,9 +4,12 @@ class Api::V1::RoomsController < ApplicationController
 
   # GET /rooms or /rooms.json
   def index
-    @rooms = Room.all
+    @rooms = Room.public_rooms
 
-    render json: @rooms
+    render json: {
+      message: "Rooms fetched successfully",
+      data: @rooms
+    }, status: :ok
   end
 
   # GET /rooms/1 or /rooms/1.json
@@ -32,7 +35,7 @@ class Api::V1::RoomsController < ApplicationController
       targetName = targetUser.username
       room_name = get_name(currentUser, targetUser)
       single_room = Room.where(name: room_name).first || Room.create_private_room([ currentUser, targetUser ], room_name)
-    elsif typeName == "chatroom"
+    elsif typeName == "room"
       single_room = Room.find(typeId)
       targetName = single_room.name
     end
@@ -64,19 +67,18 @@ class Api::V1::RoomsController < ApplicationController
 
   # POST /rooms or /rooms.json
   def create
-    @room = Room.new(room_params)
+    room = Room.create(name: params[:name])
 
-    if @room.save
-      render json: {
-        message: "Room created successfully",
-        room: @room
-      }, status: :created
-    else
-      render json: {
-        message: "Failed to create room",
-        errors: @room.errors.full_messages
-      }, status: :unprocessable_entity
-    end
+    ActionCable.server.broadcast "RoomsChannel",
+    {
+      type: "newRoom",
+      room: room
+    }
+
+    render json: {
+      message: "Room created successfully",
+      data: room
+    }, status: :created
   end
 
   # PATCH/PUT /rooms/1 or /rooms/1.json
