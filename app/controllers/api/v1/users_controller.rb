@@ -95,6 +95,23 @@ class Api::V1::UsersController < ApplicationController
     end
   end
 
+  # POST /users/update_username
+  def update_username
+    @user = User.find(params[:user_id])
+    if @user.update(username: params[:username])
+      render json: {
+        message: "Username updated successfully",
+        user: @user
+      }, status: :ok
+    end
+
+    ActionCable.server.broadcast "RoomsChannel",
+    {
+      type: "updateUsername",
+      user: @user
+    }
+  end
+
   # GET /users/1/edit
   def edit
   end
